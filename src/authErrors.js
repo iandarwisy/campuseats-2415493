@@ -10,8 +10,12 @@ const MESSAGES = {
     "Your browser blocked the Google pop-up. Allow pop-ups for localhost.",
   "auth/network-request-failed":
     "No connection. Check your internet and try again.",
+  "auth/operation-not-allowed":
+    "Email/Password sign-in is not enabled in Firebase Console.",
+  "auth/api-key-not-valid":
+    "Invalid Firebase API key. Please check your .env.local file.",
 };
 
 export function authErrorMessage(error) {
-  return MESSAGES[error.code] ?? "Something went wrong. Please try again.";
+  return MESSAGES[error.code] ?? `Something went wrong: ${error.message || error.code || "Please try again."}`;
 }

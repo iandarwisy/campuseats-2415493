@@ -30,6 +30,7 @@ function RegisterPage() {
       await register(name.trim(), email, password);
       navigate(goTo, { replace: true });
     } catch (err) {
+      console.error("Registration error details:", err);
       setError(authErrorMessage(err));
     } finally {
       setBusy(false);

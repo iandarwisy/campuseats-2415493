@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
 
 const MAHALLAHS = [
   "Ali",
@@ -32,10 +31,9 @@ function validate(values) {
   return errors;
 }
 
-function CheckoutForm({ onPlaceOrder }) {
-  const navigate = useNavigate();
+function CheckoutForm({ defaultName = "", onPlaceOrder }) {
   const [values, setValues] = useState({
-    name: "",
+    name: defaultName,
     mahallah: "",
     pickupTime: "",
   });
@@ -54,7 +52,6 @@ function CheckoutForm({ onPlaceOrder }) {
 
     if (Object.keys(found).length === 0) {
       onPlaceOrder(values);
-      navigate("/orders");
     }
   }
 

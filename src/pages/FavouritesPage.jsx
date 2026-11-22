@@ -1,14 +1,39 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { useVendors } from "../hooks/useVendors.js";
-import { useCart } from "../hooks/useCart.js";
+import { collectionGroup, onSnapshot } from "firebase/firestore";
+import { db } from "../firebase.js";
 import { useAuth } from "../hooks/useAuth.js";
+import { useCart } from "../hooks/useCart.js";
 import MenuList from "../components/MenuList.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
 
 function FavouritesPage() {
   const { user } = useAuth();
-  const { vendors, loading, error, reload } = useVendors();
   const { favourites } = useCart();
+  const [allItems, setAllItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    // Digit 3: Listen live to all menu items across all vendors
+    const unsubscribe = onSnapshot(
+      collectionGroup(db, "menu"),
+      (snapshot) => {
+        const items = snapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        setAllItems(items);
+        setLoading(false);
+      },
+      (err) => {
+        setError(err.message);
+        setLoading(false);
+      },
+    );
+
+    return unsubscribe;
+  }, []);
 
   if (!user) {
     return (
@@ -23,11 +48,15 @@ function FavouritesPage() {
   }
 
   if (loading) return <Loading />;
-  if (error) return <ErrorMessage message={error} onRetry={reload} />;
+  if (error)
+    return (
+      <ErrorMessage
+        message={error}
+        onRetry={() => window.location.reload()}
+      />
+    );
 
-  const favItems = vendors
-    .flatMap((v) => v.menu)
-    .filter((item) => favourites.includes(item.id));
+  const favItems = allItems.filter((item) => favourites.includes(item.id));
 
   return (
     <section>

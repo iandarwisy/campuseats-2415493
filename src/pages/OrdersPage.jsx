@@ -1,20 +1,19 @@
-import { useCart } from "../hooks/useCart.js";
-
-function formatOrderDate(order) {
-  const raw = order.placedAt || order.createdAt || order.date;
-  const parsed = new Date(raw);
-  if (!isNaN(parsed.getTime())) {
-    return parsed.toLocaleString();
-  }
-  // Fallback for existing orders in localStorage using the numeric order.id timestamp
-  if (order.id && !isNaN(Number(order.id))) {
-    return new Date(Number(order.id)).toLocaleString();
-  }
-  return raw || "";
-}
+import { useMyOrders } from "../hooks/useMyOrders.js";
+import OrderStatus from "../components/OrderStatus.jsx";
+import OrderActions from "../components/OrderActions.jsx";
+import { Loading, ErrorMessage } from "../components/Status.jsx";
 
 function OrdersPage() {
-  const { orders } = useCart();
+  const { orders, loading, error } = useMyOrders();
+
+  if (loading) return <Loading />;
+  if (error)
+    return (
+      <ErrorMessage
+        message={error}
+        onRetry={() => window.location.reload()}
+      />
+    );
 
   return (
     <section>
@@ -22,31 +21,31 @@ function OrdersPage() {
       {orders.length === 0 ? (
         <p className="muted">No orders yet.</p>
       ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <ul className="order-list" style={{ listStyle: "none", padding: 0 }}>
           {orders.map((order) => (
-            <article key={order.id} className="card">
-              <h3>Order #{order.id}</h3>
+            <li
+              key={order.id}
+              className="card"
+              style={{ marginBottom: "1rem" }}
+            >
+              <p className="cart-name">
+                <strong>{order.vendorName}</strong> · pickup {order.pickupTime}
+              </p>
               <p className="muted">
-                {formatOrderDate(order)}
-                {order.name
-                  ? ` • ${order.name} (Mahallah ${order.mahallah}, Pickup: ${order.pickupTime})`
-                  : ""}
+                {order.items.map((i) => `${i.qty}× ${i.name}`).join(", ")}
               </p>
-              <ul
-                style={{ listStyle: "none", padding: 0, margin: "0.75rem 0" }}
-              >
-                {order.items.map((line) => (
-                  <li key={line.item.id} style={{ padding: "0.25rem 0" }}>
-                    {line.item.name} × {line.qty}
-                  </li>
-                ))}
-              </ul>
-              <p className="price" style={{ marginBottom: 0 }}>
-                Total: RM {Number(order.total).toFixed(2)}
+              <p className="muted">
+                Placed{" "}
+                {order.createdAt
+                  ? order.createdAt.toDate().toLocaleString("en-MY")
+                  : "just now"}
               </p>
-            </article>
+              <p className="price">RM {order.total.toFixed(2)}</p>
+              <OrderStatus status={order.status} />
+              {order.status === "Received" && <OrderActions order={order} />}
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </section>
   );
