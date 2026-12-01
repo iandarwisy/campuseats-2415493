@@ -10,10 +10,7 @@ function VendorPage() {
   if (loading) return <Loading />;
   if (error)
     return (
-      <ErrorMessage
-        message={error}
-        onRetry={() => window.location.reload()}
-      />
+      <ErrorMessage message={error} onRetry={() => window.location.reload()} />
     );
   if (!vendor)
     return (
@@ -23,7 +20,11 @@ function VendorPage() {
     );
 
   // Each cart line must know its vendor, so orders can be split per vendor.
-  const items = menu.map((item) => ({ ...item, vendorName: vendor.name }));
+  const items = menu.map((item) => ({
+    ...item,
+    vendorName: vendor.name,
+    vendorOwnerUid: vendor.ownerUid ?? null,
+  }));
 
   return (
     <section>

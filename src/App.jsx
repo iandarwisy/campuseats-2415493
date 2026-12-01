@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import CartProvider from "./context/CartProvider.jsx";
 import { AuthProvider } from "./context/AuthProvider.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import RoleRoute from "./components/RoleRoute.jsx";
 
 import Layout from "./pages/Layout.jsx";
 import HomePage from "./pages/HomePage.jsx";
@@ -10,6 +11,9 @@ import VendorPage from "./pages/VendorPage.jsx";
 import CartPage from "./pages/CartPage.jsx";
 import OrdersPage from "./pages/OrdersPage.jsx";
 import FavouritesPage from "./pages/FavouritesPage.jsx";
+import BecomeVendorPage from "./pages/BecomeVendorPage.jsx";
+import DashboardPage from "./pages/DashboardPage.jsx";
+import AdminPage from "./pages/AdminPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
@@ -46,12 +50,31 @@ function App() {
 
               <Route path="favourites" element={<FavouritesPage />} />
 
+              <Route
+                path="become-vendor"
+                element={
+                  <ProtectedRoute>
+                    <BecomeVendorPage />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route element={<RoleRoute roles={["vendor"]} />}>
+                <Route path="dashboard" element={<DashboardPage />} />
+              </Route>
+
+              <Route element={<RoleRoute roles={["admin"]} />}>
+                <Route path="admin" element={<AdminPage />} />
+              </Route>
+
               <Route path="login" element={<LoginPage />} />
 
               <Route path="register" element={<RegisterPage />} />
 
               {import.meta.env.DEV && (
-                <Route path="seed" element={<SeedPage />} />
+                <Route element={<RoleRoute roles={["admin"]} />}>
+                  <Route path="seed" element={<SeedPage />} />
+                </Route>
               )}
 
               <Route path="*" element={<NotFoundPage />} />

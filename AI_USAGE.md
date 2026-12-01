@@ -37,3 +37,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: guidance on resolving registration errors, setting up Cloud Firestore, implementing services layer with realtime onSnapshot listeners, handling order batch writes and status updates and implementing personal feature
 - What I kept, changed or rejected, and why: kept all Firestore batch writes, realtime listeners and cleanup functions. i also added custom sorting in subscribeToVendors to keep Ian Cafe at the top of the homepage. synchronized favourites using Firestore arrayUnion / arrayRemove under favourites/{uid}.
 - One thing the AI got wrong and how I fixed it: Firestore query default sorting placed Ian Cafe at the bottom and i fixed by adding client side priority sorting in subscribeToVendors
+
+## Week 7
+
+- Tool(s): Deepseek
+- What I asked for: help me to understand by explaining step by step in details
+- What I kept, changed or rejected, and why: kept the 'useSubscription' hook, 'RoleRoute', 'BecomeVendorPage', 'AdminPage', 'DashboardPage', 'VendorOrders', 'MenuManager', 'firestore.rules' and kept the custom Ian Cafe priority sorting inside 'subscribeToVendors' alongside 'where("approved", "==", true)'
+- One thing the AI got wrong and how I fixed it: none
