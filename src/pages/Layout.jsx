@@ -1,13 +1,17 @@
+import { Suspense } from "react";
+import { Outlet } from "react-router";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
-import { Outlet } from "react-router";
+import { Loading } from "../components/Status.jsx";
 
 function Layout() {
   return (
     <>
       <Header />
       <main className="container">
-        <Outlet />
+        <Suspense fallback={<Loading />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </>

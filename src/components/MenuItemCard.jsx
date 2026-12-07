@@ -1,13 +1,13 @@
+import { memo } from "react";
 import { Link } from "react-router";
-import { useCart } from "../hooks/useCart.js";
-import { useAuth } from "../hooks/useAuth.js";
 
-function MenuItemCard({ item }) {
-  const { addToCart, favourites = [], toggleFavourite } = useCart() || {};
-  const { user } = useAuth();
-
-  const isFavourite = favourites.includes(item.id);
-
+function MenuItemCard({
+  item,
+  onAdd,
+  isFavourite = false,
+  onToggleFavourite,
+  isSignedIn = false,
+}) {
   return (
     <article className="card menu-card">
       {item.photoUrl ? (
@@ -29,23 +29,26 @@ function MenuItemCard({ item }) {
       >
         <h3>{item.name}</h3>
 
-        {user ? (
-          <button
-            type="button"
-            onClick={() => toggleFavourite(item.id)}
-            style={{
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              fontSize: "1.2rem",
-            }}
-            title={isFavourite ? "Remove from favourites" : "Add to favourites"}
-          >
-            {isFavourite ? "❤️" : "🤍"}
-          </button>
-        ) : (
-          <Link to="/login">Log in to save favourites</Link>
-        )}
+        {onToggleFavourite &&
+          (isSignedIn ? (
+            <button
+              type="button"
+              onClick={() => onToggleFavourite(item.id)}
+              style={{
+                background: "none",
+                border: "none",
+                cursor: "pointer",
+                fontSize: "1.2rem",
+              }}
+              title={
+                isFavourite ? "Remove from favourites" : "Add to favourites"
+              }
+            >
+              {isFavourite ? "❤️" : "🤍"}
+            </button>
+          ) : (
+            <Link to="/login">Log in to save favourites</Link>
+          ))}
       </div>
 
       <p className="muted">{item.description}</p>
@@ -55,7 +58,7 @@ function MenuItemCard({ item }) {
       <button
         className="btn"
         disabled={!item.available}
-        onClick={() => addToCart && addToCart(item)}
+        onClick={() => onAdd && onAdd(item)}
       >
         {item.available ? "Add to cart" : "Sold out"}
       </button>
@@ -63,4 +66,4 @@ function MenuItemCard({ item }) {
   );
 }
 
-export default MenuItemCard;
+export default memo(MenuItemCard);

@@ -17,6 +17,8 @@ If you are developing a production application, we recommend using TypeScript wi
 
 # CampusEats
 
+**Live URL:** https://campuseats-2415493.web.app
+
 CampusEats is a React web app for ordering food from shops around the IIUM campus. Customers browse vendors, view a menu, add items to a cart, check out with a pickup time and mahallah, and see their past orders. My shop is **Ian Café** (Mahallah Salahuddin, Block F), and my personal feature is **Favourite Items**.
 
 Built for BICS 3301 Cross-Platform Software Development, Section 1 (M1: React milestone).
@@ -53,12 +55,15 @@ npm run dev
 
 Then open the address Vite prints (usually http://localhost:5173).
 
-| Command           | What it does                       |
-| ----------------- | ---------------------------------- |
-| `npm run dev`     | Start the development server       |
-| `npm run build`   | Build for production into `dist/`  |
-| `npm run preview` | Serve the production build locally |
-| `npm run lint`    | Run ESLint                         |
+| Command            | What it does                       |
+| ------------------ | ---------------------------------- |
+| `npm run dev`      | Start the development server       |
+| `npm run build`    | Build for production into `dist/`  |
+| `npm run preview`  | Serve the production build locally |
+| `npm run lint`     | Run ESLint                         |
+| `npm test`         | Run Vitest in watch mode           |
+| `npm run test:run` | Run all Vitest tests once          |
+| `npm run deploy`   | Build and deploy to Firebase       |
 
 ## Routes
 
