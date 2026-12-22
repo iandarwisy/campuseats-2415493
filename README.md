@@ -114,3 +114,14 @@ React 19, React Router 8, Vite, ESLint.
 ## AI use
 
 I used AI tools while building this project. The details are in [`AI_USAGE.md`](./AI_USAGE.md).
+
+## Offline behaviour
+
+| Request                        | Handled by                | Strategy                       | Why                                                                                                                 |
+| ------------------------------ | ------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| App shell (HTML, JS, CSS)      | Precache                  | Precache                       | Opens instantly, offline                                                                                            |
+| Page URLs (`/`, `/vendor/:id`) | `navigateFallback`        | `index.html`                   | Serves the cached SPA shell so React Router renders deep links even when offline                                    |
+| `/__/auth/` (Google sign-in)   | Denylist                  | Network only                   | Firebase Hosting OAuth redirect must reach the server and never serve cached HTML                                   |
+| Menu photos (links)            | `menu-images`             | CacheFirst                     | External food photos rarely change; caching for 30 days (max 60 entries) saves mobile data and shows images offline |
+| Firestore and Auth             | Not the worker            | (Week 11)                      | Firestore has its own SDK offline persistence cache and Auth requires live tokens                                   |
+| Favourite items (heart & list) | Precache + Not the worker | Precache (UI) / Week 11 (data) | The heart icon UI is precached in the app shell; favourites data (`favourites/{uid}`) is Firestore's job (Week 11)  |
