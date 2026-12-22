@@ -58,3 +58,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Step by step guidance to optimize React re-renders and lazy loading, configure Vitest and React Testing Library with unit/component tests including Digit 3 Favourite items, deploy to Firebase Hosting and prepare M2 documentation
 - What I kept, changed or rejected, and why: kept 'React.lazy' and 'Suspense' for 'DashboardPage', 'AdminPage' and 'SeedPage', extracted 'validateCheckout' into 'src/validation.js' and 'toggleFavouriteId' into 'src/features.js' and moved 'useCart'/'useAuth' from 'MenuItemCard' up into 'MenuList' so 'memo(MenuItemCard)' prevented card re-renders in React DevTools Profiler. also adapted 'ProtectedRoute.test.jsx' to wrap '<p>Orders page</p>' as 'children' to match my Week 7 'ProtectedRoute.jsx'
 - One thing the AI got wrong and how I fixed it: calling 'setFavourites([])' synchronously inside 'useEffect' in 'CartProvider.jsx' triggered an ESLint 'react-hooks/set-state-in-effect' error and i fixed it by storing '{ uid, items }' state and deriving 'favourites' with 'useMemo' instead
+
+## Week 9
+
+- Tool(s): deepseek
+- What I asked for: help me to implement icons 'manifest.webmanifest', 'index.html' app shell, responsive mobile header CSS, hand-written service worker 'public/sw.js' with 'registerSW.js', 'useInstallPrompt' hook and install button, 'firebase.json' 'no-cache' header for 'sw.js' and Digit 3 Favourite items manifest shortcut.
+- What I kept, changed or rejected, and why: keet all lab 9 part B files ('public/sw.js', 'src/registerSW.js', 'src/hooks/useInstallPrompt.js', 'public/manifest.webmanifest' with the '"My favourites"' shortcut, and 'firebase.json' 'Cache-Control: no-cache' header).
+- One thing the AI got wrong and how I fixed it: none
