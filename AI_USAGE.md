@@ -72,3 +72,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: how to implement and change from the hand-written service worker to Workbox via 'vite-plugin-pwa' ('vite.config.js' manifest, precaching including lazy chunks, 'navigateFallback', '/\_\_/' denylist, 'menu-images' CacheFirst runtime caching)
 - What I kept, changed or rejected, and why: keet 'VitePWA' with 'registerType: 'prompt'', the 'menu-images' CacheFirst rule with 30-day expiration and 'statuses: [0, 200]', 'ReloadPrompt.jsx', and preserved the Week 9 '"My favourites"' manifest shortcut inside 'vite.config.js'
 - One thing the AI got wrong and how I fixed it: adjusted 'ReloadPrompt' import path to '../components/ReloadPrompt.jsx' because 'Layout.jsx' lives in 'src/pages/' rather than 'src/components/', and added '.reload-prompt .btn' and '.btn-outline' styles in 'src/index.css' so the prompt buttons fit inline instead of spanning 100% width
+
+## Week 11
+
+- Tool(s): chatgpt
+- What I asked for: explain to me how to make service worker and Firestore's local cache works together and how to implement this inside my campuseats project
+- What I kept, changed or rejected, and why: use the explaination and examples given to implement it in my campuseats
+- One thing the AI got wrong and how I fixed it: ensured 'toggleFavourite' does not 'await' 'setDoc' and uses 'includeMetadataChanges: true' in 'subscribeToFavourites' so the heart flips immediately offline and clears '"waiting to sync"' once Firestore confirms the write

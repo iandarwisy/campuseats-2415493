@@ -125,3 +125,11 @@ I used AI tools while building this project. The details are in [`AI_USAGE.md`](
 | Menu photos (links)            | `menu-images`             | CacheFirst                     | External food photos rarely change; caching for 30 days (max 60 entries) saves mobile data and shows images offline |
 | Firestore and Auth             | Not the worker            | (Week 11)                      | Firestore has its own SDK offline persistence cache and Auth requires live tokens                                   |
 | Favourite items (heart & list) | Precache + Not the worker | Precache (UI) / Week 11 (data) | The heart icon UI is precached in the app shell; favourites data (`favourites/{uid}`) is Firestore's job (Week 11)  |
+
+## Offline checklist
+
+- [ ] Visit home and one vendor online, go offline, reload: menus show
+- [ ] Place an order offline: the cart empties and "Waiting to send" shows
+- [ ] Reconnect: the label disappears and the order is in the Firestore console
+- [ ] Offline, Log in and Register are disabled with a message
+- [ ] Vendor adds a menu item offline: it syncs when back online

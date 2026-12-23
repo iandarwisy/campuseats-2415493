@@ -89,9 +89,9 @@ export async function approveVendor(vendor) {
 export const setVendorOpen = (vendorId, isOpen) =>
   updateDoc(doc(db, "vendors", vendorId), { isOpen });
 
-export async function addMenuItem(vendorId, item) {
+export function addMenuItem(vendorId, item) {
   const ref = doc(collection(db, "vendors", vendorId, "menu"));
-  await setDoc(ref, {
+  return setDoc(ref, {
     ...item,
     photoUrl: item.photoUrl || null,
     available: true,

@@ -5,6 +5,7 @@ import { useAuth } from "./useAuth.js";
 export function useMyOrders() {
   const { user } = useAuth();
   const [orders, setOrders] = useState([]);
+  const [fromCache, setFromCache] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -12,8 +13,9 @@ export function useMyOrders() {
     if (!user) return;
     const unsubscribe = subscribeToMyOrders(
       user.uid,
-      (data) => {
+      (data, cached) => {
         setOrders(data);
+        setFromCache(cached);
         setLoading(false);
       },
       (err) => {
@@ -24,5 +26,5 @@ export function useMyOrders() {
     return unsubscribe;
   }, [user]);
 
-  return { orders, loading, error };
+  return { orders, loading, error, fromCache };
 }

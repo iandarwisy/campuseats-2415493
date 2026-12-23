@@ -1,11 +1,18 @@
 import { useVendors } from "../hooks/useVendors.js";
+import { useOnlineStatus } from "../hooks/useOnlineStatus.js";
 import VendorCard from "../components/VendorCard.jsx";
 
 function HomePage() {
+  const online = useOnlineStatus();
   const { vendors, loading, error, reload } = useVendors();
 
   if (loading) {
     return <p className="muted">Loading vendors...</p>;
+  }
+
+  // Offline on the very first visit: nothing is cached yet
+  if (!online && vendors.length === 0) {
+    return <p className="muted">Connect once to download the menus.</p>;
   }
 
   if (error) {
