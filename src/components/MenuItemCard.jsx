@@ -5,6 +5,7 @@ function MenuItemCard({
   item,
   onAdd,
   isFavourite = false,
+  isFavPending = false,
   onToggleFavourite,
   isSignedIn = false,
 }) {
@@ -31,21 +32,32 @@ function MenuItemCard({
 
         {onToggleFavourite &&
           (isSignedIn ? (
-            <button
-              type="button"
-              onClick={() => onToggleFavourite(item.id)}
+            <span
               style={{
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                fontSize: "1.2rem",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.35rem",
               }}
-              title={
-                isFavourite ? "Remove from favourites" : "Add to favourites"
-              }
             >
-              {isFavourite ? "❤️" : "🤍"}
-            </button>
+              {isFavPending && (
+                <small className="pending-note">waiting to sync</small>
+              )}
+              <button
+                type="button"
+                onClick={() => onToggleFavourite(item.id)}
+                style={{
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  fontSize: "1.2rem",
+                }}
+                title={
+                  isFavourite ? "Remove from favourites" : "Add to favourites"
+                }
+              >
+                {isFavourite ? "❤️" : "🤍"}
+              </button>
+            </span>
           ) : (
             <Link to="/login">Log in to save favourites</Link>
           ))}

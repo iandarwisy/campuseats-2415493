@@ -11,14 +11,24 @@ import {
 export function CartProvider({ children }) {
   const { user } = useAuth();
   const [cart, setCart] = useLocalStorage("campuseats-cart", []);
-  const [favState, setFavState] = useState({ uid: null, items: [] });
+  const [favState, setFavState] = useState({
+    uid: null,
+    items: [],
+    pending: false,
+  });
+  const [pendingFavIds, setPendingFavIds] = useState([]);
 
-  // Digit 3: Live favourites synchronization with Cloud Firestore
+  // Digit 3: Live favourites synchronization with Cloud Firestore (including offline metadata)
   useEffect(() => {
     if (!user) return;
     const unsubscribe = subscribeToFavourites(
       user.uid,
-      (itemIds) => setFavState({ uid: user.uid, items: itemIds }),
+      (itemIds, pending) => {
+        setFavState({ uid: user.uid, items: itemIds, pending });
+        if (!pending) {
+          setPendingFavIds([]);
+        }
+      },
       (err) => console.error("Error loading favourites from Firestore:", err),
     );
     return unsubscribe;
@@ -27,6 +37,10 @@ export function CartProvider({ children }) {
   const favourites = useMemo(
     () => (user && favState.uid === user.uid ? favState.items : []),
     [user, favState],
+  );
+
+  const favouritesPending = Boolean(
+    user && favState.uid === user.uid && favState.pending,
   );
 
   // useCallback: the SAME function every render, so memo(MenuItemCard) can skip work.
@@ -69,18 +83,17 @@ export function CartProvider({ children }) {
     setCart([]);
   }, [setCart]);
 
+  // Do not block on await so offline favourites update the local cache immediately.
   const toggleFavourite = useCallback(
-    async (itemId) => {
+    (itemId) => {
       if (!user) return;
-      try {
-        if (favourites.includes(itemId)) {
-          await removeFavourite(user.uid, itemId);
-        } else {
-          await addFavourite(user.uid, itemId);
-        }
-      } catch (err) {
-        console.error("Error updating favourite:", err);
-      }
+      setPendingFavIds((prev) =>
+        prev.includes(itemId) ? prev : [...prev, itemId],
+      );
+      const write = favourites.includes(itemId)
+        ? removeFavourite(user.uid, itemId)
+        : addFavourite(user.uid, itemId);
+      write.catch((err) => console.error("Error updating favourite:", err));
     },
     [user, favourites],
   );
@@ -101,6 +114,8 @@ export function CartProvider({ children }) {
       removeFromCart,
       clearCart,
       favourites,
+      favouritesPending,
+      pendingFavIds,
       toggleFavourite,
     };
   }, [
@@ -110,6 +125,8 @@ export function CartProvider({ children }) {
     removeFromCart,
     clearCart,
     favourites,
+    favouritesPending,
+    pendingFavIds,
     toggleFavourite,
   ]);
 

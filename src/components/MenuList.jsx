@@ -3,7 +3,13 @@ import { useCart } from "../hooks/useCart.js";
 import { useAuth } from "../hooks/useAuth.js";
 
 function MenuList({ items }) {
-  const { addToCart, favourites = [], toggleFavourite } = useCart() || {};
+  const {
+    addToCart,
+    favourites = [],
+    favouritesPending = false,
+    pendingFavIds = [],
+    toggleFavourite,
+  } = useCart() || {};
   const { user } = useAuth();
 
   if (!items || items.length === 0) {
@@ -12,16 +18,24 @@ function MenuList({ items }) {
 
   return (
     <div className="grid">
-      {items.map((item) => (
-        <MenuItemCard
-          key={item.id}
-          item={item}
-          onAdd={addToCart}
-          isFavourite={favourites.includes(item.id)}
-          onToggleFavourite={toggleFavourite}
-          isSignedIn={Boolean(user)}
-        />
-      ))}
+      {items.map((item) => {
+        const isFav = favourites.includes(item.id);
+        const isFavPending =
+          favouritesPending &&
+          (pendingFavIds.length > 0 ? pendingFavIds.includes(item.id) : isFav);
+
+        return (
+          <MenuItemCard
+            key={item.id}
+            item={item}
+            onAdd={addToCart}
+            isFavourite={isFav}
+            isFavPending={isFavPending}
+            onToggleFavourite={toggleFavourite}
+            isSignedIn={Boolean(user)}
+          />
+        );
+      })}
     </div>
   );
 }

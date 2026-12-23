@@ -32,4 +32,18 @@ describe("MenuItemCard", () => {
     );
     expect(screen.getByRole("button", { name: "Sold out" })).toBeDisabled();
   });
+
+  it("shows waiting to sync when an offline favourite toggle is pending", () => {
+    render(
+      <MenuItemCard
+        item={item}
+        onAdd={() => {}}
+        isSignedIn={true}
+        isFavourite={true}
+        isFavPending={true}
+        onToggleFavourite={() => {}}
+      />,
+    );
+    expect(screen.getByText(/waiting to sync/i)).toBeInTheDocument();
+  });
 });
